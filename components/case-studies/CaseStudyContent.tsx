@@ -26,6 +26,7 @@ export default function CaseStudyContent({
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLParagraphElement>(null);
   const heroImageWrapRef = useRef<HTMLDivElement>(null);
+  const siteVideoBtnRef = useRef<HTMLDivElement>(null);
   const roleLabelRef = useRef<HTMLDivElement>(null);
   const editorialRefs = useRef<(HTMLDivElement | null)[]>([]);
   const nextProjectRef = useRef<HTMLAnchorElement>(null);
@@ -63,10 +64,16 @@ export default function CaseStudyContent({
           "-=0.6"
         )
         .fromTo(
+          siteVideoBtnRef.current,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.6 },
+          "-=0.5"
+        )
+        .fromTo(
           roleLabelRef.current,
           { opacity: 0 },
           { opacity: 1, duration: 0.6 },
-          "-=0.3"
+          "-=1"
         );
     });
 
@@ -160,7 +167,7 @@ export default function CaseStudyContent({
           </div>
 
           {project.siteVideo && (
-            <div className="flex justify-center">
+            <div ref={siteVideoBtnRef} className="flex justify-center opacity-0">
               <SiteVideoButton videoSrc={project.siteVideo} />
             </div>
           )}

@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,13 +12,11 @@ import Footer from "@/components/layout/Footer";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function CaseStudiesPage() {
-  const router = useRouter();
-
   const eyebrowRef = useRef<HTMLSpanElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLParagraphElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   // hero fade-in on mount
   useEffect(() => {
@@ -121,11 +119,10 @@ export default function CaseStudiesPage() {
         <section className="px-6 py-20 sm:px-10 lg:px-16">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2">
             {PROJECTS.map((project, i) => (
-              <button
+              <Link
                 key={project.slug}
                 ref={(el) => { cardRefs.current[i] = el; }}
-                type="button"
-                onClick={() => router.push(`/case-studies/${project.slug}`)}
+                href={`/case-studies/${project.slug}`}
                 className="group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left opacity-0 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]"
               >
                 {/* framed preview — full image, no crop */}
@@ -158,7 +155,7 @@ export default function CaseStudiesPage() {
                     →
                   </span>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </section>
